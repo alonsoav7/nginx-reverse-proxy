@@ -1,0 +1,31 @@
+nginx-proxy:
+  image: jwilder/nginx-proxy
+  restart: always
+  ports:
+    - "80:80"
+  volumes:
+    - /var/run/docker.sock:/tmp/docker.sock:ro
+    - /etc/nginx/vhost.d
+    - /usr/share/nginx/html
+
+site-a.com:
+  image: nginx
+  restart: always
+  expose:
+    - "80"
+  volumes:
+    - /home/alonso/Escritorio/Docker/nginx/reverseproxy/a.com/index.html:/usr/share/nginx/html/index.html:ro
+  environment:
+    - VIRTUAL_HOST=a.com
+
+site-b.com:
+  image: nginx
+  restart: always
+  expose:
+    - "80"
+  volumes:
+    - /home/alonso/Escritorio/Docker/nginx/reverseproxy/b.com/index.html:/usr/share/nginx/html/index.html:ro
+  environment:
+    - VIRTUAL_HOST=b.com
+
+
